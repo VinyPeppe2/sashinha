@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SASHINHA · Tour — Aprenda a Auditar</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09100b;--bg2:#0f1711;--sf:#161e18;--sf2:#1d2820;--sf3:#243029;--bd:rgba(0,140,61,.15);--bd2:rgba(0,140,61,.07);--tx:#e2ede4;--t2:#8faa93;--t3:#4d6651;--g1:#00843D;--g2:#00b352;--g1a:rgba(0,132,61,.18);--g1b:rgba(0,132,61,.09);--red:#e05252;--rbg:rgba(224,82,82,.1);--rbd:rgba(224,82,82,.22);--amb:#e0a830;--abg:rgba(224,168,48,.1);--abd:rgba(224,168,48,.22);--bl:#5b8ff9;--bbg:rgba(91,143,249,.1);--bbd:rgba(91,143,249,.22);--pur:#a78bfa;--pbg:rgba(167,139,250,.1);--sans:'Sora',sans-serif;--mono:'JetBrains Mono',monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100vh;font-size:13px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ── HEADER ── */
+.hdr{height:52px;background:var(--bg2);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 18px;gap:12px;position:sticky;top:0;z-index:100}
+.hdr::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,var(--g1),var(--g2),var(--g1),transparent);background-size:300% 100%;animation:sh 4s ease-in-out infinite}
+@keyframes sh{0%,100%{background-position:0%}50%{background-position:100%}}
+.back{display:flex;align-items:center;gap:5px;padding:4px 11px;border:1px solid var(--bd);border-radius:20px;background:none;color:var(--t2);font-size:12px;cursor:pointer;text-decoration:none;transition:all .15s;font-family:var(--sans)}
+.back:hover{border-color:var(--g1);color:var(--g2);background:var(--g1b)}
+.hdr-t{font-size:13px;font-weight:600;color:var(--tx);display:flex;align-items:center;gap:8px}
+.hdr-r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.prog-pct{font-family:var(--mono);font-size:11px;color:var(--g2)}
+
+/* ── SPLASH ── */
+#splash{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:40px 20px;
+  background:var(--bg);
+  background-image:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(0,132,61,.14) 0%,transparent 65%);
+  position:relative;
+}
+#splash::before{content:'';position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,132,61,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,132,61,.03) 1px,transparent 1px);background-size:52px 52px}
+.splash-badge{display:inline-flex;align-items:center;gap:6px;background:var(--g1b);border:1px solid var(--bd);color:var(--g2);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:100px;margin-bottom:28px}
+.splash-h1{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:800;line-height:1.15;margin-bottom:14px;letter-spacing:-.03em;max-width:680px}
+.splash-h1 em{font-style:normal;color:var(--g2)}
+.splash-sub{font-size:14px;color:var(--t2);max-width:500px;margin:0 auto 32px;line-height:1.7}
+.splash-orb{width:80px;height:80px;border-radius:24px;background:var(--g1);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:34px;font-weight:800;color:#fff;margin:0 auto 28px;box-shadow:0 12px 40px var(--g1a);position:relative;overflow:hidden;animation:float 4s ease-in-out infinite}
+.splash-orb::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2) 0%,transparent 60%)}
+@keyframes float{0%,100%{transform:translateY(0);box-shadow:0 12px 40px var(--g1a)}50%{transform:translateY(-8px);box-shadow:0 22px 52px var(--g1a)}}
+.trilhas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:700px;margin:0 auto 24px}
+.trilha-btn{background:var(--sf);border:1px solid var(--bd2);border-radius:14px;padding:20px 16px;cursor:pointer;transition:all .18s;text-align:center}
+.trilha-btn:hover{border-color:var(--g1);background:var(--g1b);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.trilha-btn .trico{font-size:28px;margin-bottom:8px}
+.trilha-btn .trinome{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:4px}
+.trilha-btn .tridesc{font-size:11px;color:var(--t2);line-height:1.5}
+.trilha-btn .tritempo{font-family:var(--mono);font-size:10px;color:var(--t3);margin-top:6px}
+.splash-aviso{font-size:11px;color:var(--t3);max-width:400px;margin:0 auto}
+
+/* ── LAYOUT DO TOUR ── */
+#tourApp{display:none;min-height:calc(100vh - 52px)}
+
+/* Barra de progresso */
+.prog-bar{height:4px;background:var(--sf2);position:sticky;top:52px;z-index:99}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--g1),var(--g2));transition:width .4s ease;border-radius:0 2px 2px 0}
+
+/* Layout dividido: simulação + instrução */
+.tour-layout{display:grid;grid-template-columns:1fr 380px;min-height:calc(100vh - 56px - 4px);gap:0}
+.tour-sim{background:var(--bg);overflow-y:auto;padding:0}
+.tour-guia{background:var(--bg2);border-left:1px solid var(--bd);display:flex;flex-direction:column;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
+
+/* Simulação de tela */
+.sim-hdr{height:44px;background:var(--bg2);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 14px;gap:10px;font-size:12px;font-weight:600;color:var(--tx)}
+.sim-badge{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:4px;background:var(--g1b);color:var(--g2);border:1px solid var(--bd)}
+.sim-body{padding:16px}
+
+/* Highlight de elemento */
+.hl{
+  position:relative;border-radius:8px;
+  transition:all .3s;
+}
+.hl.ativo::after{
+  content:'';position:absolute;inset:-4px;border-radius:12px;
+  border:2px solid var(--g2);
+  animation:hl-pulse 1.5s ease-in-out infinite;
+  pointer-events:none;z-index:10;
+}
+@keyframes hl-pulse{0%,100%{box-shadow:0 0 0 0 var(--g1a),0 0 0 0 transparent}50%{box-shadow:0 0 0 6px var(--g1a),0 0 0 12px transparent}}
+.hl.ativo-red::after{border-color:var(--red);animation:hl-pulse-red 1.5s ease-in-out infinite}
+@keyframes hl-pulse-red{0%,100%{box-shadow:0 0 0 0 var(--rbg)}50%{box-shadow:0 0 0 6px var(--rbg)}}
+.hl.ativo-amb::after{border-color:var(--amb);animation:hl-pulse-amb 1.5s ease-in-out infinite}
+@keyframes hl-pulse-amb{0%,100%{box-shadow:0 0 0 0 var(--abg)}50%{box-shadow:0 0 0 6px var(--abg)}}
+
+/* Seta apontando */
+.seta{position:absolute;z-index:20;font-size:20px;animation:seta-bounce .8s ease-in-out infinite}
+@keyframes seta-bounce{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
+
+/* Painel do guia */
+.guia-passos{padding:18px;border-bottom:1px solid var(--bd)}
+.passo-num{font-family:var(--mono);font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
+.passo-titulo{font-size:16px;font-weight:700;color:var(--tx);margin-bottom:10px;line-height:1.35}
+.passo-narr{font-size:13px;color:var(--t2);line-height:1.75;margin-bottom:14px}
+.passo-narr strong{color:var(--tx)}
+.passo-narr em{color:var(--g2);font-style:normal}
+.passo-dica{background:var(--g1b);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--t2);margin-bottom:14px;display:flex;gap:8px;line-height:1.5}
+.passo-atencao{background:var(--rbg);border:1px solid var(--rbd);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--red);margin-bottom:14px;display:flex;gap:8px;line-height:1.5}
+.passo-aviso{background:var(--abg);border:1px solid var(--abd);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--amb);margin-bottom:14px;display:flex;gap:8px;line-height:1.5}
+
+/* Nav buttons */
+.guia-nav{padding:14px 18px;border-top:1px solid var(--bd);display:flex;gap:8px;margin-top:auto;flex-shrink:0}
+.nav-ant{padding:9px 16px;border-radius:8px;border:1px solid var(--bd);background:none;color:var(--t2);font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;transition:all .14s;flex:1}
+.nav-ant:hover{border-color:var(--g1);color:var(--g2)}
+.nav-prox{padding:9px 16px;border-radius:8px;border:none;background:var(--g1);color:#fff;font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;transition:all .14s;flex:2;box-shadow:0 2px 10px var(--g1a)}
+.nav-prox:hover{background:var(--g2);transform:translateY(-1px)}
+
+/* Miniaturas de passos */
+.guia-minimap{padding:12px 18px;border-bottom:1px solid var(--bd);display:flex;gap:4px;flex-wrap:wrap}
+.mini-dot{width:8px;height:8px;border-radius:50%;background:var(--sf3);cursor:pointer;transition:all .15s}
+.mini-dot.feito{background:var(--g1)}
+.mini-dot.atual{background:var(--g2);box-shadow:0 0 6px var(--g1a);transform:scale(1.3)}
+
+/* ── SIMULAÇÃO: componentes ── */
+.s-item{background:var(--sf);border:1px solid var(--bd2);border-radius:9px;margin-bottom:5px;padding:10px 13px;display:grid;grid-template-columns:20px 1fr auto auto;align-items:center;gap:8px}
+.s-item.glos{border-left:3px solid var(--red);background:var(--rbg);border-color:var(--rbd)}
+.s-item.alerta{border-left:3px solid var(--amb);background:var(--abg);border-color:var(--abd)}
+.s-item.ok{border-left:3px solid var(--g1)}
+.s-item-desc{font-size:12px;font-weight:600;color:var(--tx)}
+.s-item-mot{font-size:10px;margin-top:2px;line-height:1.4}
+.s-item-mot.m-glos{color:var(--red)}
+.s-item-mot.m-alerta{color:var(--amb)}
+.s-item-mot.m-ok{color:var(--g2)}
+.s-item-val{font-family:var(--mono);font-size:12px;font-weight:700}
+.s-item-val.v-glos{color:var(--red)}
+.s-item-val.v-ok{color:var(--t2)}
+.s-acoes{display:flex;gap:3px}
+.sa{width:24px;height:24px;border-radius:5px;border:1px solid var(--bd2);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--t2);transition:all .12s}
+.sa:hover{border-color:var(--g1);background:var(--g1b);color:var(--g2)}
+.s-sec{font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--t3);padding:8px 0 4px;border-bottom:1px solid var(--bd2);margin-bottom:4px}
+.s-rodape{background:var(--bg2);border-top:1px solid var(--bd);padding:10px 14px;display:flex;align-items:center;gap:14px;font-size:11px}
+.s-rodape-val{font-family:var(--mono);font-weight:700;color:var(--red)}
+.s-rodape-btn{padding:6px 14px;background:var(--g1);color:#fff;border:none;border-radius:7px;font-family:var(--sans);font-size:12px;font-weight:600;cursor:pointer}
+.s-rodape-btn:hover{background:var(--g2)}
+.s-regra{background:var(--sf);border:1px solid var(--bd2);border-radius:8px;padding:10px 12px;margin-bottom:5px;position:relative}
+.s-regra.r-acion{background:var(--g1b);border-left:2px solid var(--g1)}
+.s-regra-id{font-family:var(--mono);font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;background:var(--g1b);color:var(--g2);margin-right:5px}
+.s-regra-tit{font-size:11px;font-weight:600;color:var(--tx)}
+.s-regra-ref{font-family:var(--mono);font-size:9px;color:var(--g2);margin:3px 0}
+.s-regra-desc{font-size:10px;color:var(--t2);line-height:1.5}
+.s-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px;animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 var(--g1a)}50%{box-shadow:0 0 0 5px transparent}}
+.s-filtros{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.s-ftag{padding:3px 9px;border-radius:5px;border:1px solid var(--bd2);background:none;font-family:var(--mono);font-size:9px;color:var(--t3);cursor:pointer;text-transform:uppercase}
+.s-ftag.fat{background:var(--g1b);border-color:var(--bd);color:var(--g2)}
+.s-ftag.fac{background:var(--abg);border-color:var(--abd);color:var(--amb)}
+.kpi-row{display:flex;gap:8px;margin-bottom:12px}
+.kpi-s{background:var(--sf);border:1px solid var(--bd2);border-radius:8px;padding:10px 12px;flex:1;text-align:center}
+.kpi-s .ks-num{font-size:18px;font-weight:800;font-family:var(--mono)}
+.kpi-s .ks-lbl{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px}
+
+/* ── CONCLUSÃO ── */
+#telaConclusao{display:none;min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px}
+.conclusao-orb{width:80px;height:80px;border-radius:50%;background:var(--g1);color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 8px 32px var(--g1a);animation:float 3s ease-in-out infinite}
+.conclusao-h1{font-size:26px;font-weight:800;color:var(--tx);margin-bottom:10px}
+.conclusao-h1 em{color:var(--g2);font-style:normal}
+.conclusao-sub{font-size:13px;color:var(--t2);max-width:440px;margin:0 auto 28px;line-height:1.7}
+.conclusao-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cb{padding:10px 22px;border-radius:9px;font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .15s}
+.cb-g{background:var(--g1);color:#fff;box-shadow:0 3px 12px var(--g1a)}
+.cb-g:hover{background:var(--g2);transform:translateY(-1px)}
+.cb-o{background:none;border:1px solid var(--bd);color:var(--t2)}
+.cb-o:hover{border-color:var(--g1);color:var(--g2)}
+.cert-badge{background:var(--g1b);border:1px solid var(--bd);border-radius:12px;padding:16px 24px;margin-top:20px;display:inline-flex;align-items:center;gap:12px;font-size:12px;color:var(--t2)}
+.cert-badge strong{color:var(--g2);font-size:14px}
+
+@media(max-width:780px){.tour-layout{grid-template-columns:1fr}.tour-guia{position:static;height:auto}.trilhas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <a href="/" class="back">← Central</a>
+  <div class="hdr-t">🎓 Tour Interativo — Aprenda a Auditar</div>
+  <div class="hdr-r">
+    <button id="btnVoz" onclick="toggleVoz()" title="Narração por voz" style="padding:4px 12px;border-radius:6px;border:1px solid var(--bd);background:none;color:var(--t2);font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s">🔇 Voz</button>
+    <select id="vozSelect" style="padding:4px 8px;border-radius:6px;border:1px solid var(--bd);background:var(--sf);color:var(--t2);font-family:var(--mono);font-size:10px;outline:none;cursor:pointer" title="Selecionar voz">
+      <option value="">Voz padrão</option>
+    </select>
+    <span class="prog-pct" id="progPct">0%</span>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     SPLASH — escolha a trilha
+═══════════════════════════════════════ -->
+<div id="splash">
+  <div class="splash-orb">S</div>
+  <div class="splash-badge">🎓 Treinamento interativo</div>
+  <h1 class="splash-h1">Aprenda a auditar com o <em>SASHINHA</em></h1>
+  <p class="splash-sub">Tour passo a passo com exemplos reais, narração e elementos destacados. Perfeito para novos auditores e para treinar a equipe.</p>
+
+  <div class="trilhas">
+    <div class="trilha-btn" onclick="iniciarTour('basico')">
+      <div class="trico">📋</div>
+      <div class="trinome">Auditoria Básica</div>
+      <div class="tridesc">Como analisar uma conta, entender regras e identificar glosas</div>
+      <div class="tritempo">⏱ ~8 min · 10 passos</div>
+    </div>
+    <div class="trilha-btn" onclick="iniciarTour('avancado')">
+      <div class="trico">🔬</div>
+      <div class="trinome">Split-Screen</div>
+      <div class="tridesc">Regras à esquerda, insumos à direita — fluxo profissional</div>
+      <div class="tritempo">⏱ ~10 min · 12 passos</div>
+    </div>
+    <div class="trilha-btn" onclick="iniciarTour('sgu')">
+      <div class="trico">📊</div>
+      <div class="trinome">Importar SGU</div>
+      <div class="tridesc">Como importar a planilha do SGU e detectar erros automaticamente</div>
+      <div class="tritempo">⏱ ~6 min · 8 passos</div>
+    </div>
+  </div>
+  <p class="splash-aviso">Nenhum dado real é usado. Todas as contas são simuladas para fins de treinamento.</p>
+</div>
+
+<!-- ═══════════════════════════════════════
+     TOUR APP
+═══════════════════════════════════════ -->
+<div id="tourApp">
+  <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+
+  <div class="tour-layout">
+    <!-- SIMULAÇÃO (esquerda) -->
+    <div class="tour-sim" id="tourSim"></div>
+
+    <!-- GUIA (direita) -->
+    <div class="tour-guia">
+      <div class="guia-minimap" id="minimap"></div>
+      <div class="guia-passos" id="guiaPasso">
+        <div class="passo-num" id="pNum"></div>
+        <div class="passo-titulo" id="pTit"></div>
+        <div class="passo-narr" id="pNarr"></div>
+        <div id="pExtra"></div>
+      </div>
+      <div class="guia-nav">
+        <button class="nav-ant" id="btnAnt" onclick="passo(-1)">← Anterior</button>
+        <button class="nav-prox" id="btnProx" onclick="passo(1)">Próximo →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONCLUSÃO -->
+<div id="telaConclusao" style="display:none">
+  <div class="conclusao-orb">🏆</div>
+  <h1 class="conclusao-h1">Tour concluído com <em>sucesso!</em></h1>
+  <p class="conclusao-sub" id="concSub">Você completou o treinamento. Agora está pronto para auditar com o SASHINHA.</p>
+  <div class="conclusao-btns">
+    <button class="cb cb-g" onclick="window.location.href='/analisar'">🔬 Analisar conta real</button>
+    <button class="cb cb-o" onclick="window.location.href='/contas'">📋 Ver contas</button>
+    <button class="cb cb-o" onclick="voltarSplash()">↩ Outra trilha</button>
+  </div>
+  <div class="cert-badge">
+    🎓 <div><div><strong id="concTitulo">Auditoria Básica</strong></div><div>Concluído em <span id="concData"></span></div></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+//  TRILHAS DE TREINAMENTO
+// ══════════════════════════════════════════════════════════
+
+const TRILHAS = {
+
+  // ────────────────────────────────────────────────────────
+  basico: {
+    titulo: 'Auditoria Básica',
+    passos: [
+      {
+        titulo: 'Bem-vindo ao SASHINHA!',
+        narr: `O <strong>SASHINHA</strong> é o auditor IA da Unimed Lins 262. Ele analisa contas médicas, detecta glosas e ajuda você a economizar tempo.\n\nNeste tour você vai aprender a analisar uma conta do zero, entender as cores de cada item e registrar suas decisões.`,
+        extra: {tipo:'dica', txt:'💡 O SASHINHA aplica automaticamente as 32 regras do CMB 2024.04 + Manual ULP. Você não precisa consultar o manual para cada item!'},
+        sim: 'splash',
+      },
+      {
+        titulo: 'A tela de análise: visão geral',
+        narr: `A tela de análise é dividida em <em>dois painéis</em>:\n\n• <strong>Esquerda:</strong> Regras CMB/ULP aplicáveis à conta\n• <strong>Direita:</strong> Todos os itens cobrados pelo hospital\n\nNo topo você vê os totais: <em>quantos itens estão OK, com alerta ou glosados.</em>`,
+        extra: {tipo:'dica', txt:'💡 Atalho: pressione a tecla / para abrir o menu rápido de navegação.'},
+        sim: 'visao-geral',
+        hl: 'sim-layout',
+      },
+      {
+        titulo: 'Inserindo o número da conta',
+        narr: `Para começar, <strong>digite o número da guia</strong> no campo "Nº Conta" e clique em <em>Analisar</em>.\n\nNeste exemplo usamos a guia <strong>851263</strong> — uma internação cirúrgica com 8 itens cobrados.\n\nO sistema busca todos os itens e aplica as regras automaticamente.`,
+        extra: {tipo:'atencao', txt:'⚠️ Sem glosa: Se você não analisar antes do faturamento, a glosa vem depois. O SASHINHA detecta ANTES!'},
+        sim: 'barra-busca',
+        hl: 'campo-conta',
+      },
+      {
+        titulo: 'Entendendo as cores dos itens',
+        narr: `Cada item tem uma barra colorida na lateral esquerda e um ícone:\n\n🟢 <strong>Verde:</strong> Item aprovado — sem inconsistências\n🟡 <strong>Amarelo:</strong> Alerta — verificar antes de aprovar\n🔴 <strong>Vermelho:</strong> Glosa — cobrança indevida detectada\n\nO motivo da glosa aparece <em>diretamente na linha</em> — sem precisar clicar!`,
+        extra: {tipo:'dica', txt:'💡 Auditor mestre: foque primeiro nos vermelhos. São glosas garantidas. Os amarelos você decide caso a caso.'},
+        sim: 'cores',
+        hl: 'itens-lista',
+      },
+      {
+        titulo: 'Lendo o motivo da glosa',
+        narr: `Veja a <strong>Luva de procedimento</strong>:\n\n<em>"Material incluso na diária/taxa de sala (Manual ULP p.11). Cobrança separada = glosa imediata."</em>\n\nE a regra acionada: <strong>R009</strong>.\n\nIsso significa: o hospital cobrou algo que já está embutido na diária. <em>Glosa garantida.</em>`,
+        extra: {tipo:'atencao', txt:'⚠️ R009 = Material incluso na diária. Qualquer hospital que cobrar luva, máscara ou avental separado da diária = glosa automática.'},
+        sim: 'motivo-glosa',
+        hl: 'item-luva',
+      },
+      {
+        titulo: 'OPME sem autorização',
+        narr: `A <strong>Tela cirúrgica para hérnia</strong> (OPME) está com glosa.\n\nMotivo: <em>"OPME sem número de autorização prévia. Glosa total garantida (Manual ULP p.21)"</em>\n\nOPME = Órtese, Prótese ou Material Especial. <strong>Sempre exige autorização prévia</strong> da Unimed.`,
+        extra: {tipo:'atencao', txt:'⚠️ Se foi cirurgia de urgência, o hospital deve comunicar no 1º dia útil. Sem comunicação = glosa total do OPME.'},
+        sim: 'opme',
+        hl: 'item-opme',
+      },
+      {
+        titulo: 'Registrando sua decisão',
+        narr: `Para cada item você tem 3 botões de ação rápida:\n\n✅ <strong>Aprovar</strong> — cobrança correta\n⚠️ <strong>Ajustar</strong> — valor ou quantidade incorretos\n🚫 <strong>Glosar</strong> — cobrança indevida\n📝 <strong>Detalhar</strong> — registrar fundamento legal\n\nClique no ícone 📝 para registrar a justificativa que fica no histórico.`,
+        extra: {tipo:'dica', txt:'💡 Decisões registradas treinam o ML do SASHINHA. Quanto mais você decide, mais preciso ele fica!'},
+        sim: 'decisao',
+        hl: 'item-acoes',
+      },
+      {
+        titulo: 'Filtrando por tipo',
+        narr: `Use os filtros no topo da lista para focar:\n\n🔴 <strong>Glosa:</strong> mostra só os itens com glosa garantida\n⚠️ <strong>Alerta:</strong> mostra só os que precisam de atenção\n✅ <strong>OK:</strong> mostra os aprovados\n\nEm uma conta com 50 itens, você filtra pelos 🔴 e resolve as glosas em 2 minutos.`,
+        extra: {tipo:'dica', txt:'💡 Fluxo rápido: filtra Glosa → glosar todos → filtra Alerta → decide → Salvar decisões. Conta de 8 itens em 45 segundos!'},
+        sim: 'filtros',
+        hl: 'filtros-bar',
+      },
+      {
+        titulo: 'O resumo do rodapé',
+        narr: `No rodapé você vê o <strong>resumo da conta</strong>:\n\n• <strong>8 itens</strong> analisados\n• <strong>2 aprovados</strong> ✅\n• <strong>2 alertas</strong> ⚠️\n• <strong>4 glosas</strong> 🚫\n• <strong>R$ 6.675,00</strong> em risco\n\nEsse valor em risco é o que você está <em>protegendo</em> ao auditar. R$ 1M/mês = ~150 contas como essa.`,
+        extra: {tipo:'aviso', txt:'💰 Com 1 milhão em glosa por mês: cada conta analisada em 45s × 150 contas = 112 minutos por mês. SASHINHA faz isso automaticamente.'},
+        sim: 'resumo',
+        hl: 'rodape-resumo',
+      },
+      {
+        titulo: 'Exportar PDF e salvar decisões',
+        narr: `Ao finalizar:\n\n📄 <strong>PDF</strong> — gera relatório completo com motivos, sugestões e decisões registradas\n🧠 <strong>Salvar decisões</strong> — envia para o servidor e treina o modelo\n\n<em>O PDF inclui cada item com a regra acionada e sua decisão. Serve como laudo de auditoria.</em>`,
+        extra: {tipo:'dica', txt:'💡 O PDF é gerado via impressão do navegador (Ctrl+P). Totalmente em português, sem caracteres quebrados!'},
+        sim: 'exportar',
+        hl: 'btn-pdf',
+      },
+    ],
+  },
+
+  // ────────────────────────────────────────────────────────
+  avancado: {
+    titulo: 'Auditoria Split-Screen',
+    passos: [
+      {
+        titulo: 'O painel de regras',
+        narr: `O painel <strong>esquerdo</strong> mostra todas as regras CMB/ULP ativas.\n\nCada regra tem:\n• <strong>ID</strong> (R001, R009...)\n• <strong>Hierarquia</strong> (H1 Nacional, H2 Intercâmbio...)\n• <strong>Referência</strong> (CMB 2024.04 §2.1)\n• <strong>Descrição</strong> completa\n\nRegras com <em>bolinha pulsante verde</em> = foram acionadas nessa conta.`,
+        extra: {tipo:'dica', txt:'💡 Clique no botão ◀ para recolher o painel de regras e ter mais espaço para os itens. Clique ▶ para expandir.'},
+        sim: 'regras-painel',
+        hl: 'painel-regras',
+      },
+      {
+        titulo: 'Filtrando regras acionadas',
+        narr: `Clique em <em>"⚡ Acionadas"</em> para ver <strong>só as regras que foram aplicadas</strong> nessa conta.\n\nIsso ajuda o auditor a entender exatamente quais normativas estão em jogo sem se perder nas 32 regras.`,
+        extra: {tipo:'dica', txt:'💡 A bolinha verde pulsante ao lado da regra indica que ela foi acionada em pelo menos 1 item desta conta.'},
+        sim: 'regras-filtro',
+        hl: 'filtro-acionadas',
+      },
+      {
+        titulo: 'Excluindo uma regra da análise',
+        narr: `Se uma regra foi atualizada ou não se aplica ao contrato deste prestador, você pode <strong>excluir da análise</strong>:\n\n1. Passe o mouse sobre a regra\n2. Clique em <em>"− excluir"</em>\n3. Digite a justificativa\n\nA regra fica com opacidade reduzida e a justificativa fica registrada.`,
+        extra: {tipo:'aviso', txt:'⚠️ Excluir a regra desta análise NÃO remove da base global. Ela volta na próxima conta. Use para exceções documentadas.'},
+        sim: 'regra-excluir',
+        hl: 'btn-excluir',
+      },
+      {
+        titulo: 'Hierarquias: o que priorizar',
+        narr: `As regras têm <strong>4 hierarquias</strong>:\n\n<em>H1 Nacional</em> — CMB e ANS. Valem para todo o Brasil.\n<em>H2 Intercâmbio</em> — Manual ULP. Valem entre Unimeds.\n<em>H3 Regional</em> — Regras da Unimed Lins.\n<em>H4 Contrato</em> — Específicas do prestador.\n\nConflito: <strong>H4 > H3 > H2 > H1</strong>. Contrato prevalece sobre o nacional.`,
+        extra: {tipo:'dica', txt:'💡 R026 (diária alta) é H3 — Regional. Pode variar. Sempre confirme o contrato com o prestador.'},
+        sim: 'hierarquias',
+        hl: 'hierarquia-tabs',
+      },
+      {
+        titulo: 'Agrupamento por tipo de item',
+        narr: `Os itens são agrupados por categoria:\n\n💊 <strong>Procedimentos</strong> — cirurgia, consulta\n💉 <strong>Anestesia</strong>\n🏥 <strong>Diárias</strong> — apartamento, UTI\n🧪 <strong>Materiais e Equipos</strong>\n💊 <strong>Medicamentos</strong>\n🦷 <strong>OPME</strong> — órteses e próteses\n\nIsso facilita comparar: está cobrando 4 equipos de bomba? 1/96h é o limite!`,
+        extra: {tipo:'atencao', txt:'⚠️ Equipo de bomba de infusão: máx 1 unidade a cada 96h. Qtd 4 em 3 dias = glosa provável!'},
+        sim: 'agrupamento',
+        hl: 'grupos-itens',
+      },
+      {
+        titulo: 'Modo tabela para equipes acostumadas ao SGU',
+        narr: `Se sua equipe prefere visualização tabular (como no SGU/Nexdom), use a tela <strong>Contas Médicas</strong> → botão <em>☰ Tabela</em>.\n\nVocê tem todas as colunas: Guia, Beneficiário, Prestador, Tipo, Data, Valor, Status.\n\nOrdenável por qualquer coluna clicando no cabeçalho.`,
+        extra: {tipo:'dica', txt:'💡 Na tabela: clique na linha para abrir no Analisador com a conta já carregada. Zero re-digitação!'},
+        sim: 'modo-tabela',
+        hl: 'tabela-contas',
+      },
+    ],
+  },
+
+  // ────────────────────────────────────────────────────────
+  sgu: {
+    titulo: 'Importar Planilha SGU',
+    passos: [
+      {
+        titulo: 'Por que importar a planilha SGU?',
+        narr: `O SGU exporta uma planilha .xlsx com todas as guias do mês.\n\nSem o SASHINHA, o auditor abre no Excel, cria fórmulas, procura duplicatas manualmente...\n\n<strong>3 horas de trabalho manual por mês.</strong>\n\nCom o SASHINHA: <em>upload → análise → resultado em segundos.</em>`,
+        extra: {tipo:'atencao', txt:'⚠️ Duplicatas são o erro mais comum: a mesma guia enviada 2x. O auditor não percebe olhando linha por linha. O SASHINHA detecta todas.'},
+        sim: 'sgu-intro',
+      },
+      {
+        titulo: 'Exportando do SGU',
+        narr: `No SGU:\n1. Menu <strong>Relatórios → Boletim de Produção</strong>\n2. Selecione o período (mês/competência)\n3. Exporte como <em>.xlsx</em>\n\nO arquivo terá colunas: NRO_GUIA, ITEM, BENEFICIÁRIO, EXECUTANTE, DATA_ATENDIMENTO, TOTAL_FAT, TOTAL...\n\nSalve e vá para o SASHINHA.`,
+        extra: {tipo:'dica', txt:'💡 O nome do arquivo não importa. O SASHINHA detecta as colunas automaticamente, mesmo com espaços ou maiúsculas.'},
+        sim: 'sgu-exportar',
+      },
+      {
+        titulo: 'Fazendo o upload',
+        narr: `Na tela <strong>Importar SGU</strong>:\n\n1. Arraste o arquivo .xlsx\n2. Clique em <em>"⚡ Analisar planilha"</em>\n3. Aguarde alguns segundos\n\nO sistema processa <strong>todas as linhas</strong> e gera um relatório completo.`,
+        extra: {tipo:'dica', txt:'💡 Arquivo com 500 guias e 3000 itens = análise em menos de 5 segundos.'},
+        sim: 'sgu-upload',
+        hl: 'drop-zone',
+      },
+      {
+        titulo: 'Entendendo os alertas: Duplicata',
+        narr: `🔴 <strong>DUPLICATA</strong> — mesma NRO_GUIA com o mesmo ITEM repetido.\n\nIsso acontece quando:\n• O hospital envia o mesmo arquivo duas vezes\n• O sistema do prestador tem bug de duplicação\n• Re-envio de lote sem limpar o anterior\n\n<em>Ação: glosar o item duplicado e notificar o prestador.</em>`,
+        extra: {tipo:'atencao', txt:'⚠️ Uma duplicata de R$ 2.800 (cirurgia) que passa despercebida = R$ 33.600/ano perdidos em 12 meses.'},
+        sim: 'sgu-duplicata',
+        hl: 'card-duplicata',
+      },
+      {
+        titulo: 'Entendendo: Erro de Data',
+        narr: `🟡 <strong>ERRO DE DATA</strong> — DATA_ATENDIMENTO ≠ DATA_EXECUCAO_ITEM.\n\nSe o paciente entrou em 20/04 mas o item está com data 25/04 (após a alta)...\n\nIsso indica:\n• Erro de digitação\n• Cobrança de item de outra internação\n• Lançamento retroativo indevido`,
+        extra: {tipo:'dica', txt:'💡 Sempre solicite o prontuário para datas divergentes. A data do item deve coincidir com a presença do paciente.'},
+        sim: 'sgu-data',
+      },
+      {
+        titulo: 'Divergência de valor',
+        narr: `🔴 <strong>DIVERGÊNCIA DE VALOR</strong> — TOTAL_FAT ≠ qtd × valor_unitário.\n\nExemplo: qtd 5 × R$ 24,00 = R$ 120,00. Mas o hospital cobrou R$ 145,00.\n\nEssa diferença de R$ 25,00 por item, em 200 guias = R$ 5.000 por mês faturado a mais.`,
+        extra: {tipo:'aviso', txt:'💰 Divergências pequenas (R$ 0,01 a R$ 5,00) parecem irrelevantes isoladamente mas somadas em 1.000 itens = R$ 5.000/mês.'},
+        sim: 'sgu-valor',
+      },
+      {
+        titulo: 'Exportando o resultado',
+        narr: `Após a análise você pode:\n\n⬇ <strong>Exportar CSV</strong> — com todos os alertas para enviar ao prestador\n📄 <strong>Relatório PDF</strong> — laudo formal com críticos e atenção separados\n\nO CSV tem BOM UTF-8 — abre corretamente no Excel sem caracteres quebrados.`,
+        extra: {tipo:'dica', txt:'💡 Envie o CSV para o prestador com os alertas marcados. Isso documenta a auditoria e serve de base para o recurso.'},
+        sim: 'sgu-exportar-res',
+      },
+      {
+        titulo: 'Fluxo completo de 1 milhão',
+        narr: `<strong>O fluxo do auditor eficiente:</strong>\n\n1. Exporta planilha SGU (2 min)\n2. Importa no SASHINHA (30s)\n3. Vê duplicatas e divergências (5 min)\n4. Abre as contas críticas no Analisador (30s cada)\n5. Registra decisões e exporta laudo (2 min)\n\n<em>1 hora de trabalho protege R$ 1M em glosa.</em>`,
+        extra: {tipo:'dica', txt:'🏆 Auditor mestre: combina Importar SGU (visão geral) + Analisador de Conta (detalhes) + Templates de autorização (ação imediata).'},
+        sim: 'sgu-fluxo',
+      },
+    ],
+  },
+};
+
+// ══════════════════════════════════════════════════════════
+//  ESTADO DO TOUR
+// ══════════════════════════════════════════════════════════
+let _trilha = null, _passoAtual = 0, _passos = [], _inicio = null;
+
+function iniciarTour(trilha) {
+  _trilha = trilha;
+  _passos = TRILHAS[trilha].passos;
+  _passoAtual = 0;
+  _inicio = new Date();
+  document.getElementById('splash').style.display = 'none';
+  document.getElementById('tourApp').style.display = 'block';
+  document.getElementById('telaConclusao').style.display = 'none';
+  renderPasso();
+}
+
+function voltarSplash() {
+  document.getElementById('splash').style.display = 'flex';
+  document.getElementById('tourApp').style.display = 'none';
+  document.getElementById('telaConclusao').style.display = 'none';
+}
+
+function passo(dir) {
+  _passoAtual += dir;
+  if (_passoAtual < 0) _passoAtual = 0;
+  if (_passoAtual >= _passos.length) {
+    mostrarConclusao();
+    return;
+  }
+  renderPasso();
+}
+
+function irPasso(n) {
+  _passoAtual = n;
+  renderPasso();
+}
+
+function renderPasso() {
+  const p = _passos[_passoAtual];
+  const total = _passos.length;
+  const pct = Math.round(((_passoAtual + 1) / total) * 100);
+
+  // Progresso
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progPct').textContent = pct + '%';
+
+  // Minimap
+  document.getElementById('minimap').innerHTML = _passos.map((_, i) =>
+    `<div class="mini-dot ${i < _passoAtual ? 'feito' : i === _passoAtual ? 'atual' : ''}" onclick="irPasso(${i})" title="Passo ${i+1}"></div>`
+  ).join('');
+
+  // Conteúdo do guia
+  document.getElementById('pNum').textContent = `Passo ${_passoAtual + 1} de ${total} — ${TRILHAS[_trilha].titulo}`;
+  document.getElementById('pTit').textContent = p.titulo;
+  document.getElementById('pNarr').innerHTML = (p.narr||'').replace(/\n/g, '<br>');
+
+  // Extra (dica/atenção/aviso)
+  const extra = p.extra;
+  let extraHtml = '';
+  if (extra) {
+    const cls = extra.tipo === 'atencao' ? 'passo-atencao' : extra.tipo === 'aviso' ? 'passo-aviso' : 'passo-dica';
+    extraHtml = `<div class="${cls}"><span>💡</span><div>${extra.txt}</div></div>`;
+  }
+  document.getElementById('pExtra').innerHTML = extraHtml;
+
+  // Botões nav
+  document.getElementById('btnAnt').style.display = _passoAtual === 0 ? 'none' : 'block';
+  document.getElementById('btnProx').textContent = _passoAtual === total - 1 ? '🏁 Concluir' : 'Próximo →';
+
+  // Simulação
+  renderSim(p.sim, p.hl);
+}
+
+// ══════════════════════════════════════════════════════════
+//  RENDERIZAR SIMULAÇÃO
+// ══════════════════════════════════════════════════════════
+function renderSim(tipo, hl) {
+  const el = document.getElementById('tourSim');
+  const sims = {
+    'splash': simSplash,
+    'visao-geral': simVisaoGeral,
+    'barra-busca': simBarraBusca,
+    'cores': simCores,
+    'motivo-glosa': simMotivoGlosa,
+    'opme': simOpme,
+    'decisao': simDecisao,
+    'filtros': simFiltros,
+    'resumo': simResumo,
+    'exportar': simExportar,
+    'regras-painel': simRegrasPainel,
+    'regras-filtro': simRegrasFiltro,
+    'regra-excluir': simRegraExcluir,
+    'hierarquias': simHierarquias,
+    'agrupamento': simAgrupamento,
+    'modo-tabela': simModoTabela,
+    'sgu-intro': simSguIntro,
+    'sgu-exportar': simSguExportar,
+    'sgu-upload': simSguUpload,
+    'sgu-duplicata': simSguDuplicata,
+    'sgu-data': simSguData,
+    'sgu-valor': simSguValor,
+    'sgu-exportar-res': simSguExportarRes,
+    'sgu-fluxo': simSguFluxo,
+  };
+  const fn = sims[tipo] || simVisaoGeral;
+  el.innerHTML = fn(hl);
+}
+
+// ── SIMULAÇÕES ────────────────────────────────────────────
+
+function simSplash() {
+  return `<div style="min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px">
+    <div style="width:72px;height:72px;border-radius:20px;background:var(--g1);color:#fff;font-family:var(--mono);font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 8px 32px var(--g1a)">S</div>
+    <h2 style="font-size:24px;font-weight:700;margin-bottom:8px">SASHINHA <em style="color:var(--g2);font-style:normal">· v5.2</em></h2>
+    <p style="color:var(--t2);font-size:13px;margin-bottom:28px">Auditor IA · Glosa Zero · Unimed Lins 262</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:480px;width:100%">
+      ${['🔬 Analisar conta','📋 Contas médicas','📊 Importar SGU','🧠 Auditor Cognitivo','🎓 Treinamento','🔎 Busca TNUMM'].map(t=>`<div style="background:var(--sf);border:1px solid var(--bd2);border-radius:9px;padding:12px 8px;text-align:center;font-size:11px;color:var(--t2)">${t}</div>`).join('')}
+    </div>
+    <p style="color:var(--t3);font-size:11px;margin-top:24px;font-family:var(--mono)">Menu Central — localhost:3001</p>
+  </div>`;
+}
+
+function simVisaoGeral(hl) {
+  return `<div style="display:grid;grid-template-columns:240px 1fr;height:calc(100vh - 160px)">
+    <div class="hl ${hl==='painel-regras'?'ativo':''}" style="background:var(--bg2);border-right:1px solid var(--bd);padding:12px">
+      <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">📋 Regras aplicáveis · 9</div>
+      ${['R001 Acréscimo 30% urgência','R009 Material incluso diária','R010 Checagem enfermagem','R011 OPME autorização prévia','R026 Diária alta não paga'].map(r=>`<div style="background:var(--sf);border:1px solid var(--bd2);border-radius:7px;padding:8px;margin-bottom:4px;font-size:10px;color:var(--t2)">${r}</div>`).join('')}
+    </div>
+    <div class="hl ${hl==='itens-lista'?'ativo':''}" style="padding:12px">
+      <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">INSUMOS DA CONTA · 8 itens</div>
+      ${[['Apendicectomia','ok','R$ 2.800,00','Item aprovado'],['Luva de procedimento','glos','R$ 45,00','Incluso na diária — R009'],['Tela cirúrgica OPME','glos','R$ 1.850,00','Sem autorização — R011']].map(([n,st,v,m])=>`
+        <div class="s-item ${st}" style="margin-bottom:4px">
+          <div>${st==='ok'?'✅':'🚫'}</div>
+          <div><div class="s-item-desc">${n}</div><div class="s-item-mot m-${st==='ok'?'ok':'glos'}">${m}</div></div>
+          <div class="s-item-val v-${st==='ok'?'ok':'glos'}">${v}</div>
+          <div class="s-acoes"><button class="sa">✅</button><button class="sa">🚫</button></div>
+        </div>`).join('')}
+    </div>
+  </div>
+  <div style="background:var(--bg2);border-top:1px solid var(--bd);padding:10px 14px;display:flex;gap:14px;align-items:center;font-size:11px">
+    <span>8 itens</span><span style="color:var(--g2);font-weight:700">2 ok</span><span style="color:var(--amb)">2 alertas</span><span style="color:var(--red)">4 glosas</span>
+    <span style="color:var(--red);font-family:var(--mono);font-weight:700;margin-left:auto">R$ 6.675,00 em risco</span>
+  </div>`;
+}
+
+function simBarraBusca(hl) {
+  return `<div style="padding:16px">
+    <div class="sim-hdr" style="height:44px;margin:-16px -16px 16px;padding:0 14px;font-size:13px;font-weight:600">🔬 Analisador de Conta <span class="sim-badge">split-screen</span></div>
+    <div class="hl ${hl==='campo-conta'?'ativo':''}" style="background:var(--sf);border:1.5px solid var(--g1);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;margin-bottom:14px;max-width:400px;box-shadow:0 0 0 3px var(--g1b)">
+      <span style="font-size:10px;color:var(--t3);font-family:var(--mono);font-weight:700">Nº CONTA</span>
+      <span style="font-family:var(--mono);font-size:18px;font-weight:700;letter-spacing:2px;color:var(--tx)">851263</span>
+      <span style="margin-left:auto;font-size:11px;color:var(--t3)">← digitou aqui</span>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px">
+      <span style="font-size:12px;color:var(--t2)">ou</span>
+      <div style="padding:8px 14px;border:1px dashed var(--bd);border-radius:9px;color:var(--t2);font-size:12px">📂 Importar XML</div>
+      <div style="padding:9px 22px;background:var(--g1);color:#fff;border-radius:9px;font-size:13px;font-weight:600;box-shadow:0 3px 12px var(--g1a)">🔍 Analisar</div>
+    </div>
+    <div style="background:var(--g1b);border:1px solid var(--bd);border-radius:8px;padding:12px;font-size:12px;color:var(--t2)">
+      💡 <strong style="color:var(--g2)">Conta 851263:</strong> Internação cirúrgica · Apendicectomia · 8 itens cobrados · Hospital Santa Casa · 04 dias internado
+    </div>
+  </div>`;
+}
+
+function simCores(hl) {
+  return `<div style="padding:14px">
+    <div style="font-size:11px;color:var(--t3);margin-bottom:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.8px">INSUMOS DA CONTA · GUIA 851263</div>
+    <div class="hl ${hl==='itens-lista'?'ativo':''}">
+      ${[
+        {n:'Apendicectomia',st:'ok',v:'R$ 2.800,00',m:'Item sem inconsistências nas regras ativas.',tag:'procedimento'},
+        {n:'Anestesia geral',st:'alerta',v:'R$ 1.200,00',m:'Internação em horário de urgência (19h-7h). Confirme aplicação do acréscimo de 30%. R001',tag:'anestesia'},
+        {n:'Diária apartamento',st:'ok',v:'R$ 1.600,00',m:'Item sem inconsistências.',tag:'diária'},
+        {n:'Diária apartamento (alta)',st:'glos',v:'R$ 400,00',m:'Diária do dia da alta não é paga (Manual p.11). Exceção apenas em óbito. R026',tag:'diária'},
+        {n:'Luva de procedimento',st:'glos',v:'R$ 45,00',m:'Material "Luva de procedimento" está incluso na diária/taxa de sala (Manual p.11). R009',tag:'material'},
+        {n:'Tela cirúrgica para hérnia',st:'glos',v:'R$ 1.850,00',m:'OPME sem número de autorização prévia. Glosa total (Manual p.21). R011',tag:'OPME'},
+      ].map(it=>`
+        <div class="s-item ${it.st}" style="margin-bottom:4px">
+          <div style="font-size:14px">${it.st==='ok'?'✅':it.st==='alerta'?'⚠️':'🚫'}</div>
+          <div>
+            <div class="s-item-desc">${it.n} <span style="font-family:var(--mono);font-size:9px;padding:1px 5px;background:var(--sf3);border-radius:3px;color:var(--t3)">${it.tag}</span></div>
+            <div class="s-item-mot m-${it.st==='ok'?'ok':it.st==='alerta'?'alerta':'glos'}">${it.m}</div>
+          </div>
+          <div class="s-item-val v-${it.st==='ok'?'ok':'glos'}">${it.v}</div>
+          <div class="s-acoes"><button class="sa">✅</button><button class="sa">⚠️</button><button class="sa">🚫</button></div>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function simMotivoGlosa(hl) {
+  return `<div style="padding:14px">
+    <div class="hl ativo" id="item-luva" style="margin-bottom:6px">
+      <div class="s-item glos">
+        <div style="font-size:14px">🚫</div>
+        <div>
+          <div class="s-item-desc">Luva de procedimento não estéril</div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin:2px 0">TNUMM-LVP · material · qtd 10</div>
+          <div class="s-item-mot m-glos">Material "Luva de procedimento não estéril" está incluso na diária/taxa de sala (Manual p.11). Cobrança separada = glosa imediata. <span style="background:var(--rbg);border:1px solid var(--rbd);padding:1px 5px;border-radius:3px;font-size:9px">R009</span></div>
+          <div style="font-size:10px;color:var(--amb);margin-top:4px;padding:4px 8px;background:var(--abg);border-radius:5px">💡 Remover este item — já está coberto pela diária hospitalar.</div>
+        </div>
+        <div class="s-item-val v-glos">R$ 45,00</div>
+        <div class="s-acoes"><button class="sa">✅</button><button class="sa">⚠️</button><button class="sa">🚫</button><button class="sa">📝</button></div>
+      </div>
+    </div>
+    <div style="background:var(--sf);border:1px solid var(--g1);border-radius:8px;padding:12px;font-size:12px;margin-top:10px">
+      <div style="font-size:10px;font-weight:700;color:var(--g2);margin-bottom:6px;font-family:var(--mono)">📋 REGRA R009 — ACIONADA NESTA CONTA</div>
+      <div style="font-weight:600;color:var(--tx);margin-bottom:4px">Materiais inclusos na diária</div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--g2);margin-bottom:4px">Manual ULP p.11</div>
+      <div style="font-size:11px;color:var(--t2)">EPI, luvas de procedimento, máscaras, nebulizador e cânula de Guedel estão inclusos na diária hospitalar. Cobrança separada = glosa.</div>
+    </div>
+  </div>`;
+}
+
+function simOpme(hl) {
+  return `<div style="padding:14px">
+    <div class="hl ativo" id="item-opme">
+      <div class="s-item glos" style="margin-bottom:6px">
+        <div style="font-size:14px">🚫</div>
+        <div>
+          <div class="s-item-desc">Tela cirúrgica para hérnia (OPME)</div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--t3);margin:2px 0">OPME-TLC · OPME · qtd 1</div>
+          <div class="s-item-mot m-glos">OPME sem número de autorização prévia. Glosa total garantida (Manual p.21). <span style="background:var(--rbg);border:1px solid var(--rbd);padding:1px 5px;border-radius:3px;font-size:9px">R011</span></div>
+          <div style="font-size:10px;color:var(--amb);margin-top:4px;padding:4px 8px;background:var(--abg);border-radius:5px">💡 Obter autorização antes de faturar ou comunicar no 1º dia útil (urgência).</div>
+        </div>
+        <div class="s-item-val v-glos" style="color:var(--red)">R$ 1.850,00</div>
+        <div class="s-acoes"><button class="sa">🚫</button><button class="sa">📝</button></div>
+      </div>
+    </div>
+    <div style="background:var(--rbg);border:1px solid var(--rbd);border-radius:8px;padding:12px;font-size:12px;margin-top:8px">
+      <div style="font-weight:700;color:var(--red);margin-bottom:6px">⚠️ O que fazer agora?</div>
+      <div style="color:var(--tx);font-size:11px;line-height:1.7">
+        1. Clicar em 📧 <strong>Solicitar autorização</strong><br>
+        2. Selecionar template "Solicitação OPME padrão"<br>
+        3. E-mail enviado em 10 segundos com os dados da guia<br>
+        4. Quando receber: botão ✅ <strong>Recebida</strong> → zera pendência
+      </div>
+    </div>
+  </div>`;
+}
+
+function simDecisao(hl) {
+  return `<div style="padding:14px">
+    <div class="s-item alerta hl ativo" id="item-acoes" style="margin-bottom:10px">
+      <div>⚠️</div>
+      <div>
+        <div class="s-item-desc">Anestesia geral</div>
+        <div class="s-item-mot m-alerta">Internação em horário de urgência (19h-7h). Confirme aplicação do acréscimo de 30%. R001</div>
+      </div>
+      <div class="s-item-val v-glos">R$ 1.200,00</div>
+      <div class="s-acoes">
+        <button class="sa" style="border-color:var(--g1);background:var(--g1b);color:var(--g2)" title="Aprovar">✅</button>
+        <button class="sa" title="Ajustar">⚠️</button>
+        <button class="sa" title="Glosar">🚫</button>
+        <button class="sa" style="border-color:var(--g1);background:var(--g1b)" title="Detalhar">📝</button>
+      </div>
+    </div>
+    <div style="background:var(--sf);border:1px solid var(--g1);border-radius:10px;padding:14px">
+      <div style="font-size:13px;font-weight:600;color:var(--tx);margin-bottom:10px">📝 Modal: Registrar decisão</div>
+      <div style="background:var(--sf2);border-radius:7px;padding:8px;font-size:12px;margin-bottom:10px;border:1px solid var(--bd)">Anestesia geral</div>
+      <div style="font-size:9px;color:var(--t3);text-transform:uppercase;font-family:var(--mono);margin-bottom:4px">DECISÃO</div>
+      <div style="background:var(--sf2);border:1px solid var(--bd);border-radius:7px;padding:8px;font-size:12px;margin-bottom:8px;color:var(--g2)">✅ Aprovado — acréscimo de urgência aplicado conforme CMB §2.1</div>
+      <div style="font-size:9px;color:var(--t3);text-transform:uppercase;font-family:var(--mono);margin-bottom:4px">FUNDAMENTO LEGAL</div>
+      <div style="background:var(--sf2);border:1px solid var(--bd);border-radius:7px;padding:8px;font-size:11px;color:var(--t2);margin-bottom:10px">CMB 2024.04 §2.1 — confirmado acréscimo 30% horário de urgência</div>
+      <div style="background:var(--g1);color:#fff;border-radius:7px;padding:8px;text-align:center;font-size:12px;font-weight:600;cursor:pointer">💾 Registrar e treinar</div>
+    </div>
+  </div>`;
+}
+
+function simFiltros(hl) {
+  return `<div style="padding:14px">
+    <div class="hl ativo" id="filtros-bar" style="display:flex;gap:6px;margin-bottom:12px;padding:8px;background:var(--sf);border-radius:8px;border:1px solid var(--bd)">
+      <span style="font-family:var(--mono);font-size:9px;color:var(--t3);font-weight:700;text-transform:uppercase;align-self:center">Filtrar:</span>
+      <button style="padding:3px 10px;border-radius:5px;border:1px solid var(--bd2);background:var(--g1b);color:var(--g2);font-family:var(--mono);font-size:9px;cursor:pointer">Todos</button>
+      <button style="padding:3px 10px;border-radius:5px;border:1px solid var(--rbd);background:var(--rbg);color:var(--red);font-family:var(--mono);font-size:9px;cursor:pointer">🚫 Glosa (4)</button>
+      <button style="padding:3px 10px;border-radius:5px;border:1px solid var(--abd);background:var(--abg);color:var(--amb);font-family:var(--mono);font-size:9px;cursor:pointer">⚠️ Alerta (2)</button>
+      <button style="padding:3px 10px;border-radius:5px;border:1px solid rgba(0,132,61,.25);background:var(--g1b);color:var(--g2);font-family:var(--mono);font-size:9px;cursor:pointer">✅ OK (2)</button>
+    </div>
+    <div style="font-size:11px;color:var(--t2);margin-bottom:10px;padding:6px 10px;background:var(--rbg);border-radius:6px;border-left:2px solid var(--red)">
+      Mostrando: 4 glosas · R$ 6.275,00 em risco
+    </div>
+    ${[
+      {n:'Diária apartamento (alta)',v:'R$ 400,00',m:'Diária do dia da alta não é paga. R026'},
+      {n:'Luva de procedimento',v:'R$ 45,00',m:'Incluso na diária. R009'},
+      {n:'Vancomicina 500mg IV',v:'R$ 380,00',m:'Sem checagem de enfermagem. R010'},
+      {n:'Tela cirúrgica OPME',v:'R$ 1.850,00',m:'Sem autorização. R011'},
+    ].map(it=>`<div class="s-item glos" style="margin-bottom:4px">
+      <div>🚫</div><div><div class="s-item-desc">${it.n}</div><div class="s-item-mot m-glos">${it.m}</div></div>
+      <div class="s-item-val v-glos">${it.v}</div>
+      <div class="s-acoes"><button class="sa">🚫</button><button class="sa">📝</button></div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function simResumo(hl) {
+  return `<div style="padding:14px">
+    <div class="kpi-row">
+      <div class="kpi-s"><div class="ks-num" style="color:var(--t2)">8</div><div class="ks-lbl">Itens</div></div>
+      <div class="kpi-s"><div class="ks-num" style="color:var(--g2)">2</div><div class="ks-lbl">✅ OK</div></div>
+      <div class="kpi-s"><div class="ks-num" style="color:var(--amb)">2</div><div class="ks-lbl">⚠️ Alertas</div></div>
+      <div class="kpi-s"><div class="ks-num" style="color:var(--red)">4</div><div class="ks-lbl">🚫 Glosas</div></div>
+      <div class="kpi-s" style="border-color:var(--rbd);background:var(--rbg)"><div class="ks-num" style="color:var(--red);font-size:14px">R$ 6.675</div><div class="ks-lbl">Risco</div></div>
+    </div>
+    <div class="hl ativo" id="rodape-resumo" style="background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="display:flex;gap:10px;font-size:11px;flex:1">
+        <span><span style="font-family:var(--mono);font-weight:700;color:var(--t2)">8</span> itens</span>
+        <span><span style="font-family:var(--mono);font-weight:700;color:var(--g2)">2</span> ok</span>
+        <span><span style="font-family:var(--mono);font-weight:700;color:var(--amb)">2</span> alertas</span>
+        <span><span style="font-family:var(--mono);font-weight:700;color:var(--red)">4</span> glosas</span>
+      </div>
+      <div style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--red)">R$ 6.675,00 em risco</div>
+      <button class="s-rodape-btn" style="opacity:.6">📄 PDF</button>
+      <button class="s-rodape-btn">🧠 Salvar decisões</button>
+    </div>
+    <div style="margin-top:12px;background:var(--abg);border:1px solid var(--abd);border-radius:8px;padding:12px;font-size:12px;color:var(--amb)">
+      💰 <strong>Projeção:</strong> Se 150 contas como essa passam por mês sem auditoria → <strong>R$ 1.001.250,00</strong> de glosa acumulada.
+    </div>
+  </div>`;
+}
+
+function simExportar(hl) {
+  return `<div style="padding:14px">
+    <div class="hl ativo" id="btn-pdf" style="background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:10px">
+      <div style="font-size:12px;font-weight:600;color:var(--tx);margin-bottom:10px">📄 PDF gerado — Análise 851263</div>
+      <div style="background:#fff;border-radius:6px;padding:12px;color:#0d1f13;font-size:11px">
+        <div style="background:#00843D;color:#fff;padding:8px 12px;border-radius:4px;margin-bottom:10px;display:flex;justify-content:space-between">
+          <strong>SASHINHA v5.2 · Análise de Conta 851263</strong>
+          <span style="opacity:.8;font-size:10px">10/05/2026</span>
+        </div>
+        <div style="font-size:10px;margin-bottom:8px;color:#3a5e41">8 itens | OK: 2 | Alertas: 2 | Glosas: 4 | Risco: R$ 6.675,00</div>
+        ${[
+          {c:'#e6f4ed',l:'OK','n':'Apendicectomia','v':'R$ 2.800,00'},
+          {c:'#fef0f0',l:'GLOSA','n':'Luva procedimento — R009','v':'R$ 45,00'},
+          {c:'#fef0f0',l:'GLOSA','n':'Tela cirúrgica OPME — R011','v':'R$ 1.850,00'},
+        ].map(r=>`<div style="background:${r.c};padding:5px 8px;border-radius:3px;margin-bottom:3px;display:flex;justify-content:space-between;font-size:10px">
+          <span><strong>${r.l}</strong> · ${r.n}</span><span style="font-weight:bold">${r.v}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div style="background:var(--g1b);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--t2)">
+      💡 O PDF abre a janela de impressão do navegador. Salve como PDF ou imprima diretamente. <strong style="color:var(--g2)">100% UTF-8</strong> — sem caracteres quebrados!
+    </div>
+  </div>`;
+}
+
+function simRegrasPainel(hl) {
+  return `<div style="display:grid;grid-template-columns:240px 1fr;height:400px">
+    <div class="hl ativo" id="painel-regras" style="background:var(--bg2);border-right:1px solid var(--bd);padding:10px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1px">📋 Regras</span>
+        <button style="width:22px;height:22px;border-radius:50%;border:1px solid var(--bd2);background:none;cursor:pointer;color:var(--t3);font-size:10px">◀</button>
+      </div>
+      ${[
+        {id:'R009',tit:'Material incluso na diária',ref:'Manual ULP p.11',acion:true},
+        {id:'R011',tit:'OPME exige autorização prévia',ref:'Manual ULP p.21',acion:true},
+        {id:'R001',tit:'Acréscimo 30% urgência',ref:'CMB 2024.04 §2.1',acion:false},
+        {id:'R026',tit:'Diária alta não é paga',ref:'Manual ULP p.11',acion:true},
+      ].map(r=>`<div class="s-regra ${r.acion?'r-acion':''}" style="margin-bottom:4px">
+        <div style="display:flex;align-items:center;gap:4px;margin-bottom:2px">
+          ${r.acion?`<div class="s-dot" style="background:var(--g2)"></div>`:''}
+          <span class="s-regra-id">${r.id}</span>
+          <span class="s-regra-tit">${r.tit}</span>
+        </div>
+        <div class="s-regra-ref">${r.ref}</div>
+      </div>`).join('')}
+    </div>
+    <div style="padding:10px">
+      <div style="font-size:10px;color:var(--t2);margin-bottom:8px">Regras com <span style="color:var(--g2)">● bolinha verde</span> = acionadas nesta conta</div>
+      <div class="s-item ok" style="margin-bottom:4px"><div>✅</div><div><div class="s-item-desc">Apendicectomia</div><div class="s-item-mot m-ok">Item aprovado</div></div><div class="s-item-val v-ok">R$ 2.800</div></div>
+      <div class="s-item glos"><div>🚫</div><div><div class="s-item-desc">Luva de procedimento</div><div class="s-item-mot m-glos">Incluso na diária. R009</div></div><div class="s-item-val v-glos">R$ 45</div></div>
+    </div>
+  </div>`;
+}
+
+function simRegrasFiltro(hl) {
+  return `<div style="padding:14px">
+    <div class="s-filtros hl ativo" id="filtro-acionadas">
+      <button class="s-ftag">Todas</button>
+      <button class="s-ftag fac">⚡ Acionadas (3)</button>
+      <button class="s-ftag">H1</button>
+      <button class="s-ftag">H2</button>
+    </div>
+    <div style="font-size:11px;color:var(--amb);margin-bottom:10px;padding:6px 10px;background:var(--abg);border-radius:6px">
+      Mostrando apenas regras que foram acionadas nesta conta
+    </div>
+    ${[
+      {id:'R009',tit:'Material incluso na diária',ref:'Manual ULP p.11'},
+      {id:'R010',tit:'Checagem de enfermagem obrigatória',ref:'Manual ULP p.9'},
+      {id:'R011',tit:'OPME exige autorização prévia',ref:'Manual ULP p.21'},
+    ].map(r=>`<div class="s-regra r-acion" style="margin-bottom:5px">
+      <div style="display:flex;align-items:center;gap:4px;margin-bottom:2px">
+        <div class="s-dot" style="background:var(--g2)"></div>
+        <span class="s-regra-id">${r.id}</span><span class="s-regra-tit">${r.tit}</span>
+      </div>
+      <div class="s-regra-ref">${r.ref}</div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function simRegraExcluir(hl) {
+  return `<div style="padding:14px">
+    <div class="s-regra" style="position:relative;border:1px solid var(--g1)">
+      <div style="display:flex;align-items:center;gap:4px;margin-bottom:3px">
+        <span class="s-regra-id">R003</span>
+        <span class="s-regra-tit">VT = HM + CO — Origem valida apenas total</span>
+      </div>
+      <div class="s-regra-ref">CMB 2024.04 §1.9</div>
+      <div class="s-regra-desc">Unimed Origem não pode glosar custo operacional isoladamente. Valida apenas VT = HM + CO.</div>
+      <div class="hl ativo" id="btn-excluir" style="position:absolute;right:8px;top:8px">
+        <button style="padding:3px 8px;border-radius:4px;border:1px solid var(--rbd);background:var(--rbg);color:var(--red);font-family:var(--mono);font-size:9px;cursor:pointer">− excluir</button>
+      </div>
+    </div>
+    <div style="background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-top:10px;font-size:12px">
+      <div style="font-weight:600;color:var(--tx);margin-bottom:6px">Justificativa para excluir:</div>
+      <div style="background:var(--bg2);border:1px solid var(--bd);border-radius:6px;padding:8px;color:var(--t2);font-size:11px">"Descontinuada conforme Boletim Unimed 03/2026 — Contrato especial prestador X"</div>
+      <div style="display:flex;gap:7px;margin-top:8px">
+        <div style="flex:1;padding:7px;background:var(--g1);color:#fff;border-radius:6px;text-align:center;font-size:11px;font-weight:600;cursor:pointer">✅ Confirmar exclusão</div>
+        <div style="padding:7px 12px;border:1px solid var(--bd);border-radius:6px;color:var(--t2);font-size:11px;cursor:pointer">Cancelar</div>
+      </div>
+    </div>
+    <div style="background:var(--rbg);border:1px solid var(--rbd);border-radius:8px;padding:10px;margin-top:8px;font-size:11px;color:var(--red)">
+      ⚠️ Esta exclusão vale apenas para esta análise. A regra permanece na base global e voltará na próxima conta.
+    </div>
+  </div>`;
+}
+
+function simHierarquias(hl) {
+  return `<div style="padding:14px">
+    <div class="hl ativo" id="hierarquia-tabs">
+      ${[
+        {h:'H1',nome:'Nacional',cor:var_('--bl'),bg:var_('--bbg'),ex:'CMB 2024.04 · ANS'},
+        {h:'H2',nome:'Intercâmbio',cor:var_('--g2'),bg:var_('--g1b'),ex:'Manual ULP'},
+        {h:'H3',nome:'Regional',cor:var_('--amb'),bg:var_('--abg'),ex:'Unimed Lins 262'},
+        {h:'H4',nome:'Contrato',cor:var_('--red'),bg:var_('--rbg'),ex:'Prestador específico'},
+      ].map(h=>`<div style="background:${h.bg};border-radius:8px;padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:10px">
+        <div style="font-family:var(--mono);font-size:11px;font-weight:700;color:${h.cor};min-width:24px">${h.h}</div>
+        <div><div style="font-size:12px;font-weight:600;color:var(--tx)">${h.nome}</div><div style="font-size:10px;color:var(--t2)">${h.ex}</div></div>
+        ${h.h==='H4'?'<div style="margin-left:auto;font-size:10px;color:var(--red)">↑ Prioridade máxima</div>':''}
+      </div>`).join('')}
+    </div>
+    <div style="background:var(--sf2);border-radius:8px;padding:10px;font-size:11px;color:var(--t2);margin-top:4px">
+      💡 Conflito entre regras: <strong style="color:var(--tx)">H4 prevalece sobre H3, que prevalece sobre H2, que prevalece sobre H1.</strong>
+    </div>
+  </div>`;
+}
+function var_(n){return`var(${n})`}
+
+function simAgrupamento(hl) { return simCores(hl); }
+function simModoTabela(hl) {
+  return `<div style="padding:14px;overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:11px">
+      <thead><tr style="background:var(--sf2)">
+        ${['Nº Guia','Beneficiário','Prestador','Tipo','Data','Valor','Status','Ações'].map(h=>`<th style="padding:8px 10px;text-align:left;font-family:var(--mono);font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase;border-bottom:2px solid var(--g1);cursor:pointer">${h}</th>`).join('')}
+      </tr></thead>
+      <tbody>
+        ${[
+          {n:'000851',b:'Maria Silva',p:'Hospital Santa Casa',t:'cirúrgica',d:'20/04/2026',v:'R$ 9.225,00',st:'glosada'},
+          {n:'000852',b:'João Santos',p:'Clínica São Lucas',t:'clínica',d:'21/04/2026',v:'R$ 3.200,00',st:'auditada'},
+          {n:'000853',b:'Ana Oliveira',p:'Hospital Regional',t:'sadt',d:'22/04/2026',v:'R$ 680,00',st:'pendente'},
+          {n:'000854',b:'Pedro Costa',p:'Hospital Santa Casa',t:'cirúrgica',d:'22/04/2026',v:'R$ 12.400,00',st:'aguardando'},
+        ].map(r=>`<tr style="border-bottom:1px solid var(--bd2);border-left:3px solid ${r.st==='glosada'?'var(--red)':r.st==='auditada'?'var(--g1)':r.st==='aguardando'?'var(--bl)':'transparent'};cursor:pointer">
+          <td style="padding:8px 10px;font-family:var(--mono);font-size:10px">${r.n}</td>
+          <td style="padding:8px 10px">${r.b}</td>
+          <td style="padding:8px 10px;color:var(--t2)">${r.p}</td>
+          <td style="padding:8px 10px;font-family:var(--mono);font-size:9px;color:var(--t3)">${r.t}</td>
+          <td style="padding:8px 10px;font-family:var(--mono);font-size:10px">${r.d}</td>
+          <td style="padding:8px 10px;font-family:var(--mono);font-weight:700;text-align:right;color:${r.st==='pendente'?'var(--t2)':r.st==='glosada'?'var(--red)':'var(--g2)'}">${r.v}</td>
+          <td style="padding:8px 10px"><span style="padding:2px 7px;border-radius:4px;font-family:var(--mono);font-size:8px;font-weight:700;background:${r.st==='glosada'?'var(--rbg)':r.st==='auditada'?'var(--g1b)':r.st==='aguardando'?'var(--bbg)':'var(--sf2)'};color:${r.st==='glosada'?'var(--red)':r.st==='auditada'?'var(--g2)':r.st==='aguardando'?'var(--bl)':'var(--t3)'}">${r.st}</span></td>
+          <td style="padding:8px 10px"><button style="padding:3px 8px;border-radius:4px;border:1px solid var(--bd2);background:none;color:var(--t2);font-size:10px;cursor:pointer">🔬</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function simSguIntro(hl) {
+  return `<div style="padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:400px;text-align:center">
+    <div style="font-size:48px;margin-bottom:16px">📊</div>
+    <h3 style="font-size:18px;font-weight:700;color:var(--tx);margin-bottom:8px">Planilha SGU = 3 horas de trabalho manual</h3>
+    <p style="font-size:13px;color:var(--t2);max-width:400px;line-height:1.7;margin-bottom:20px">Você recebia isso, abria no Excel, criava fórmulas VLOOKUP para duplicatas, comparava datas coluna por coluna...</p>
+    <div style="background:var(--sf);border:1px solid var(--bd2);border-radius:10px;padding:16px;max-width:380px;text-align:left">
+      <div style="font-size:11px;color:var(--t3);margin-bottom:8px;font-family:var(--mono)">ANTES vs DEPOIS</div>
+      ${[['❌ Excel manual','~3h por mês'],['✅ SASHINHA SGU','~5 minutos']].map(([o,t])=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd2);font-size:12px"><span>${o}</span><span style="font-family:var(--mono);color:var(--g2)">${t}</span></div>`).join('')}
+    </div>
+  </div>`;
+}
+function simSguExportar(hl){return simSguIntro(hl)}
+function simSguUpload(hl){
+  return `<div style="padding:14px">
+    <div class="hl ativo" id="drop-zone" style="border:2px dashed var(--g1);border-radius:14px;padding:36px 20px;text-align:center;background:var(--g1b);margin-bottom:14px">
+      <div style="font-size:36px;margin-bottom:10px">🗂️</div>
+      <div style="font-size:14px;font-weight:600;margin-bottom:5px">Arraste o .xlsx do SGU aqui</div>
+      <div style="font-size:11px;color:var(--t2)">ou clique para selecionar</div>
+      <div style="margin-top:12px;font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:5px;background:var(--g1b);color:var(--g2);border:1px solid var(--bd);display:inline-block">boletim_producao_maio2026.xlsx · 284KB</div>
+    </div>
+    <div style="background:var(--g1);color:#fff;border-radius:9px;padding:10px;text-align:center;font-size:13px;font-weight:600">⚡ Analisar planilha</div>
+  </div>`;
+}
+function simSguDuplicata(hl){
+  return `<div style="padding:14px">
+    <div class="hl ativo" id="card-duplicata" style="background:var(--rbg);border:1px solid var(--rbd);border-radius:10px;padding:12px;margin-bottom:8px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <span style="font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;background:var(--rbg);color:var(--red);border:1px solid var(--rbd)">🔴 CRÍTICO · DUPLICATA</span>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--t3)">Guia 851263</span>
+      </div>
+      <div style="font-size:12px;font-weight:600;color:var(--tx);margin-bottom:2px">Item 30722015 (Apendicectomia) duplicado na guia</div>
+      <div style="font-size:11px;color:var(--t2);margin-bottom:6px">Maria Silva · Hospital Santa Casa</div>
+      <div style="font-size:10px;color:var(--red)">Ação: Glosar o item duplicado e notificar o prestador</div>
+    </div>
+    <div style="background:var(--sf2);border-radius:8px;padding:10px;font-size:11px;color:var(--t2)">
+      💡 O SASHINHA detecta duplicatas por <strong style="color:var(--tx)">NRO_GUIA + ITEM</strong>. Mesmo item, mesma guia = duplicata garantida.
+    </div>
+  </div>`;
+}
+function simSguData(hl){return simSguDuplicata(hl)}
+function simSguValor(hl){return simSguDuplicata(hl)}
+function simSguExportarRes(hl){return simExportar(hl)}
+function simSguFluxo(hl){
+  return `<div style="padding:14px">
+    <div style="font-size:13px;font-weight:700;color:var(--tx);margin-bottom:12px">🏆 Fluxo do auditor eficiente</div>
+    ${[
+      {n:1,ico:'📊',t:'Exportar SGU',d:'Menu Relatórios → Boletim → .xlsx',tempo:'2 min'},
+      {n:2,ico:'⚡',t:'Importar no SASHINHA',d:'Arrasta o arquivo → Analisar',tempo:'30 seg'},
+      {n:3,ico:'🔴',t:'Ver duplicatas e divergências',d:'Filtrar por Críticos → resolver',tempo:'5 min'},
+      {n:4,ico:'🔬',t:'Analisar contas críticas',d:'Clicar na guia → abre split-screen',tempo:'30 seg/conta'},
+      {n:5,ico:'💾',t:'Salvar e exportar laudo',d:'Salvar decisões + PDF',tempo:'2 min'},
+    ].map(s=>`<div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--sf);border-radius:8px;margin-bottom:5px;border:1px solid var(--bd2)">
+      <div style="width:24px;height:24px;border-radius:50%;background:var(--g1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">${s.n}</div>
+      <div style="font-size:16px">${s.ico}</div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--tx)">${s.t}</div><div style="font-size:10px;color:var(--t2)">${s.d}</div></div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--g2);white-space:nowrap">${s.tempo}</div>
+    </div>`).join('')}
+    <div style="background:var(--g1b);border:1px solid var(--bd);border-radius:8px;padding:10px;margin-top:8px;font-size:12px;color:var(--g2);text-align:center">
+      🏆 Total: ~10 minutos protegendo R$ 1.000.000 em glosa
+    </div>
+  </div>`;
+}
+
+// ── CONCLUSÃO ─────────────────────────────────────────────
+function mostrarConclusao() {
+  document.getElementById('tourApp').style.display = 'none';
+  const tel = document.getElementById('telaConclusao');
+  tel.style.display = 'flex';
+  document.getElementById('concTitulo').textContent = TRILHAS[_trilha].titulo;
+  document.getElementById('concSub').textContent = `Você completou a trilha "${TRILHAS[_trilha].titulo}". Agora está pronto para usar o SASHINHA com confiança!`;
+  document.getElementById('concData').textContent = new Date().toLocaleDateString('pt-BR');
+}
+
+// ── HELPERS ───────────────────────────────────────────────
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+</script>
+</body>
+</html>
